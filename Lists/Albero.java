@@ -91,4 +91,25 @@ public class Albero<T> {
     public boolean cercaDFS(T dato){
         return cercaNodoDFS(dato) != null;
     }
+
+    public List<T> estraiBFS(){
+        List<T> risultato = new List<>();
+        if (this.radice != null) {
+            Queue<NodoAlbero> aux = new Queue<>();
+            aux.enqueue(this.radice);
+            while (!aux.isEmpty()) {
+                NodoAlbero estratto = aux.dequeue();
+                risultato.add(estratto.getDato());
+                estratto.getFigli().forEach(f -> aux.enqueue(f));
+            }
+        }
+        return risultato;
+    }
+
+    private NodoAlbero ricercaBFS(T dato){
+        if (dato == null) throw new IllegalArgumentException();
+        if (this.radice == null) return null;
+        Queue<NodoAlbero> aux = new Queue<>();
+        aux.enqueue()
+    }
 }
