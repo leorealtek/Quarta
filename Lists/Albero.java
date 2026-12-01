@@ -110,6 +110,28 @@ public class Albero<T> {
         if (dato == null) throw new IllegalArgumentException();
         if (this.radice == null) return null;
         Queue<NodoAlbero> aux = new Queue<>();
-        aux.enqueue()
+        aux.enqueue(this.radice);
+        while (!aux.isEmpty()) {
+            NodoAlbero estratto = aux.dequeue();
+            if (estratto.getDato().equals(dato)) return estratto;
+            estratto.getFigli().forEach(f -> aux.enqueue(f));
+        }
+        return null;
+    }
+
+    public boolean inserisciBFS(T nuovo, T padre){
+        if (nuovo == null) throw new IllegalArgumentException();
+        if (padre == null) {
+            NodoAlbero salvaRadice = this.radice;
+            this.radice = new NodoAlbero(nuovo);
+            this.radice.aggiungiFiglio(salvaRadice);
+            return true;
+        }
+        NodoAlbero nPadre = this.ricercaBFS(padre);
+        if (nPadre != null) {
+            nPadre.aggiungiFiglio(new NodoAlbero(nuovo));
+            return true;
+        }
+        return false;
     }
 }
