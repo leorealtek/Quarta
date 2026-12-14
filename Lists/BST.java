@@ -1,5 +1,7 @@
 package Lists;
 
+import java.nio.channels.GatheringByteChannel;
+
 public class BST<T extends Comparable<T>> {
     private class NodoAlbero {
         private NodoAlbero sx;
@@ -62,5 +64,22 @@ public class BST<T extends Comparable<T>> {
         if (n.getDato().compareTo(dato) == 0) return true;
         if (n.getDato().compareTo(dato) > 0) return cercaAux(dato, n.getSx());
         return cercaAux(dato, n.getDx());
+    }
+
+    public void inserisci(T dato) {
+        if (this.radice == null) this.radice = new NodoAlbero(dato);
+        else inserisciAux(dato, this.radice);
+    }
+
+    private void inserisciAux(T dato, NodoAlbero n) {
+        int cmp = n.getDato().compareTo(dato);
+        if (cmp > 0) {
+            if (n.getSx() == null) n.setSx(new NodoAlbero(dato));
+            else inserisciAux(dato, n.getSx());
+        }
+        else if (cmp < 0) {
+            if (n.getDx() == null) n.setDx(new NodoAlbero(dato));
+            else inserisciAux(dato, n.getDx());
+        }
     }
 }

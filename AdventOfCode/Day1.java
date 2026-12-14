@@ -27,23 +27,43 @@ public class Day1 {
             listaQuanteVolte.add(getQuanteVolte(numeri, listaSenzaDoppi.get(i)));
         }
 
-        int max1 = trovaMax(listaQuanteVolte);
-        int max2 = trovaMax(listaQuanteVolte);
-        int max3 = trovaMax(listaQuanteVolte);
-        
-        int max = listaSenzaDoppi.get(max1) * listaSenzaDoppi.get(max2) * listaSenzaDoppi.get(max3);
-        System.out.println(max);
+        int min1 = trovaMin(listaQuanteVolte);
+        int min2 = trovaMin(listaQuanteVolte);
+        int min3 = trovaMin(listaQuanteVolte);
+
+        int min = listaSenzaDoppi.get(min1) * listaSenzaDoppi.get(min2) * listaSenzaDoppi.get(min3);
+
+        System.out.println(min);
     }
 
     public static int trovaMax(ArrayList<Integer> lista) {
         int max = 0;
+        int posMax = 0;
         for (int i = 0; i < lista.size(); i++) {
             int temp = lista.get(i);
             if (max < temp) {
                 max = temp;
+                posMax = i;
             }
         }
-        return max;
+        lista.remove(posMax);
+        lista.add(posMax, 0);
+        return posMax;
+    }
+
+    public static int trovaMin(ArrayList<Integer> lista) {
+        int min = Integer.MAX_VALUE;
+        int posMin = 0;
+        for (int i = 0; i < lista.size(); i++) {
+            int temp = lista.get(i);
+            if (min > temp) {
+                min = temp;
+                posMin = i;
+            }
+        }
+        lista.remove(posMin);
+        lista.add(posMin, Integer.MAX_VALUE);
+        return posMin;
     }
 
     public static int getQuanteVolte(int[] numeri, int numero) {
