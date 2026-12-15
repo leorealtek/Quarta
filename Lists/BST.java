@@ -1,7 +1,5 @@
 package Lists;
 
-import java.nio.channels.GatheringByteChannel;
-
 public class BST<T extends Comparable<T>> {
     private class NodoAlbero {
         private NodoAlbero sx;
@@ -81,5 +79,78 @@ public class BST<T extends Comparable<T>> {
             if (n.getDx() == null) n.setDx(new NodoAlbero(dato));
             else inserisciAux(dato, n.getDx());
         }
+    }
+
+    public List<T> toList() {
+        List<T> lista = new List<>();
+
+        if (this.radice != null) {
+            Queue<NodoAlbero> coda = new Queue<>();
+            coda.enqueue(radice);
+            while (!coda.isEmpty()) {
+                NodoAlbero estratto = coda.dequeue();
+                if (estratto == null) continue; 
+                lista.add(estratto.getDato());
+                coda.enqueue(estratto.getSx());
+                coda.enqueue(estratto.getDx());
+            }
+        }
+        return lista;
+    }
+
+    public void heapSort() {
+        List<T> lista = toList();
+
+        int index = lista.length() / 2 - 1;
+
+        for (int i = index; i >= 0; i--) {
+            heapify(lista, i);
+        }
+
+        lista.swap(0, lista.length() - 1);
+
+        lista.print();
+    }
+
+    public void heapify(List<T> list, int index) {
+        int i = index * 2 + 1;
+        if (i + 1 >= list.length()) return;
+
+        T sx = list.get(i);
+        T e = list.get(index);
+        T dx = list.get(i + 1);
+    
+        if (sx.compareTo(e) > 0) {
+            if(sx.compareTo(dx) > 0) {
+                list.swap(index, i);
+                heapify(list, i);
+            }
+            else {
+                list.swap(index, i + 1);
+                heapify(list, i + 1);
+            }
+        }
+        else {
+            if (dx.compareTo(e) > 0) {
+                list.swap(index, i + 1);
+                heapify(list, i + 1);
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        BST<Integer> bst = new BST<>();
+
+        bst.inserisci(10);
+        bst.inserisci(5);
+        bst.inserisci(15);
+        bst.inserisci(2);
+        bst.inserisci(7);
+        bst.inserisci(12);
+        bst.inserisci(20);
+
+        bst.toList().print();
+        bst.heapSort();
+
     }
 }
