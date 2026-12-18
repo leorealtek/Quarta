@@ -12,24 +12,6 @@ public class BST<T extends Comparable<T>> {
             this.dx = null;
         }
 
-        public NodoAlbero(NodoAlbero sx, T dato) {
-            this.sx = sx;
-            this.dato = dato;
-            this.dx = null;
-        }
-
-        public NodoAlbero(T dato, NodoAlbero dx) {
-            this.sx = null;
-            this.dato = dato;
-            this.dx = dx;
-        }
-
-        public NodoAlbero(NodoAlbero sx, T dato, NodoAlbero dx) {
-            this.sx = sx;
-            this.dato = dato;
-            this.dx = dx;
-        }
-
         public T getDato() {
             return dato;
         }
@@ -118,7 +100,7 @@ public class BST<T extends Comparable<T>> {
         risultato.print();
     }
 
-    public void heapify(List<T> list, int index) {
+    private void heapify(List<T> list, int index) {
         int i = index * 2 + 1;
         if (i + 1 >= list.length()) return;
 
@@ -142,21 +124,5 @@ public class BST<T extends Comparable<T>> {
                 heapify(list, i + 1);
             }
         }
-    }
-
-    public static void main(String[] args) {
-        BST<Integer> bst = new BST<>();
-
-        bst.inserisci(10);
-        bst.inserisci(5);
-        bst.inserisci(15);
-        bst.inserisci(2);
-        bst.inserisci(7);
-        bst.inserisci(12);
-        bst.inserisci(20);
-
-        bst.toList().print();
-        bst.heapSort();
-
     }
 }
