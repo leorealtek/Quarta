@@ -104,10 +104,20 @@ public class BST<T extends Comparable<T>> {
 
     private void heapify(List<T> list, int index) {
         int i = index * 2 + 1;
-        if (i + 1 >= list.length()) return;
+
+        if (i >= list.length()) return;
 
         T sx = list.get(i);
         T e = list.get(index);
+
+        if (i + 1 >= list.length()) {
+            if (sx.compareTo(e) > 0) {
+                list.swap(index, i);
+                heapify(list, i);
+            }
+            return;
+        }
+
         T dx = list.get(i + 1);
     
         if (sx.compareTo(e) > 0) {
@@ -159,14 +169,5 @@ public class BST<T extends Comparable<T>> {
         this.preordineAux(c, n.getSx());
         this.ordineAux(c, n.getDx());
         c.accept(n.getDato());
-    }
-
-    public static void main(String[] args) {
-        BST<Integer> albero = new BST<>();
-        albero.inserisci(3);
-        albero.inserisci(7);
-        albero.inserisci(1);
-        albero.inserisci(9);
-        albero.heapSort();
     }
 }
