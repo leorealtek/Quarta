@@ -13,16 +13,36 @@ public class Day1 {
         int a;
         int quante = 0;
 
-        if (direzione == 'L') a = (adesso - quanto < 0) ? (adesso - quanto) + 100: adesso - quanto;
-        else a = (adesso + quanto >= 100) ? (adesso + quanto) - 100 : adesso + quanto;
+        if (direzione == 'L') {
+            if (adesso == 0 && quanto > 0) {
+                quante--; 
+            }
+
+            if (adesso - quanto < 0) {
+                a = adesso - quanto + 100;
+                quante++;
+            }
+            else a = adesso - quanto;
+        }
+        else {
+            if (adesso + quanto >= 100) {
+                a = adesso + quanto - 100;
+                quante++;
+            }
+            else a = adesso + quanto;
+        }
+
         while (a >= 100) {
             a -= 100;
             quante++;
         }
+
         while (a < 0) {
             a += 100;
             quante++;
         }
+
+        if (direzione == 'L' && a == 0) quante++;
 
         array[0] = a;
         array[1] = quante;
@@ -32,16 +52,14 @@ public class Day1 {
     public static void risultato(ArrayList<String> lista) {
         int counter = 0;
         int adesso = 50;
-        int quante = 0;
 
         for (int i = 0; i < lista.size(); i++) {
-            adesso = calcolaDirezione(adesso, lista.get(i))[0];
-            if (adesso == 0) counter++;
-            quante += calcolaDirezione(adesso, lista.get(i))[1];
+            int[] res = calcolaDirezione(adesso, lista.get(i));
+            adesso = res[0];
+            counter += res[1];
         }
 
         System.out.println(counter);
-        System.out.println(quante);
     }
 
     public static ArrayList<String> leggiFile(String path) throws FileNotFoundException {

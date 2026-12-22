@@ -1,5 +1,7 @@
 package Lists;
 
+import java.util.function.Consumer;
+
 public class Albero<T> {
     private class NodoAlbero {
         private final T dato;

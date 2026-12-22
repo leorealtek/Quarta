@@ -1,5 +1,7 @@
 package Lists;
 
+import java.util.function.Consumer;
+
 public class BST<T extends Comparable<T>> {
     private class NodoAlbero {
         private NodoAlbero sx;
@@ -124,5 +126,47 @@ public class BST<T extends Comparable<T>> {
                 heapify(list, i + 1);
             }
         }
+    }
+
+    public void preordine(Consumer<T> c){
+        this.preordineAux(c, this.radice);
+    }
+
+    private void preordineAux(Consumer<T> c, NodoAlbero n){
+        if (n == null) return;
+        c.accept(n.getDato());
+        this.preordineAux(c, n.getSx());
+        this.preordineAux(c, n.getDx());
+    }
+
+    public void ordine(Consumer<T> c){
+        this.ordineAux(c, this.radice);
+    }
+
+    private void ordineAux(Consumer<T> c, NodoAlbero n){
+        if (n == null) return;
+        this.preordineAux(c, n.getSx());
+        c.accept(n.getDato());
+        this.ordineAux(c, n.getDx());
+    }
+
+    public void postordine(Consumer<T> c){
+        this.postordineAux(c, this.radice);
+    }
+
+    private void postordineAux(Consumer<T> c, NodoAlbero n){
+        if (n == null) return;
+        this.preordineAux(c, n.getSx());
+        this.ordineAux(c, n.getDx());
+        c.accept(n.getDato());
+    }
+
+    public static void main(String[] args) {
+        BST<Integer> albero = new BST<>();
+        albero.inserisci(3);
+        albero.inserisci(7);
+        albero.inserisci(1);
+        albero.inserisci(9);
+        albero.heapSort();
     }
 }
