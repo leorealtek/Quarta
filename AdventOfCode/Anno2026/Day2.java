@@ -1,10 +1,7 @@
-package AdventOfCode;
+package AdventOfCode.Anno2026;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
 import java.util.Scanner;
 
 public class Day2 {
@@ -61,6 +58,6 @@ public class Day2 {
     }
 
     public static void main(String[] args) throws FileNotFoundException {
-        risultato2(leggiFile("AdventOfCode/Day2Input.txt"));
+        risultato2(leggiFile("AdventOfCode/Anno2026/Day2Input.txt"));
     }
 }

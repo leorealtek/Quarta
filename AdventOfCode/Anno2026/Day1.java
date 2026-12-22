@@ -1,4 +1,4 @@
-package AdventOfCode;
+package AdventOfCode.Anno2026;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -88,7 +88,7 @@ public class Day1 {
     }
 
     public static void main(String[] args) throws Exception{
-        String path = "AdventOfCode/Day1Input.txt";
+        String path = "AdventOfCode/Anno2026/Day1Input.txt";
 
         risultato(leggiFile(path));
     }
