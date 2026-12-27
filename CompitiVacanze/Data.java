@@ -1,17 +1,12 @@
 package CompitiVacanze;
 
-import java.time.DateTimeException;
-import java.time.LocalDate;
-
 public class Data {
     private int giorno;
     private int mese;
     private int anno;
 
     public Data(int giorno, int mese, int anno) {
-        try {
-            LocalDate.of(anno, mese, giorno);
-        } catch (DateTimeException e) {
+        if (!dataValida(giorno, mese, anno)) {
             throw new IllegalArgumentException("Data non valida");
         }
 
@@ -32,14 +27,48 @@ public class Data {
         }
 
         try {
-            this.giorno = Integer.parseInt(parti[0]);
-            this.mese = Integer.parseInt(parti[1]);
-            this.anno = Integer.parseInt(parti[2]);
+            int giorno = Integer.parseInt(parti[0]);
+            int mese = Integer.parseInt(parti[1]);
+            int anno = Integer.parseInt(parti[2]);
 
-            LocalDate.of(this.anno, this.mese, this.giorno);
-        } catch (NumberFormatException | DateTimeException e) {
+            if (!dataValida(giorno, mese, anno)) {
+                throw new IllegalArgumentException("Data non valida: " + data);
+            }
+
+            this.giorno = giorno;
+            this.mese = mese;
+            this.anno = anno;
+        } catch (NumberFormatException e) {
             throw new IllegalArgumentException("Data non valida: " + data);
         }
+    }
+
+    private boolean dataValida(int giorno, int mese, int anno) {
+        if (anno < 1 || mese < 1 || mese > 12 || giorno < 1) {
+            return false;
+        }
+
+        int giorniNelMese;
+
+        switch (mese) {
+            case 4:
+            case 6:
+            case 9:
+            case 11:
+                giorniNelMese = 30;
+                break;
+            case 2:
+                if (anno % 400 == 0 || (anno % 4 == 0 && anno % 100 != 0)) {
+                    giorniNelMese = 29;
+                } else {
+                    giorniNelMese = 28;
+                }
+                break;
+            default:
+                giorniNelMese = 31;
+        }
+
+        return giorno <= giorniNelMese;
     }
 
     public int getGiorno() {
