@@ -17,7 +17,7 @@ public class Genealogia {
         try {
             leggiFile();
         } catch (FileNotFoundException e) {
-            System.out.println("Il file a " + path + " non esiste.")
+            System.out.println("Il file a " + path + " non esiste.");
         }
     }
 
@@ -92,5 +92,6 @@ public class Genealogia {
                 }
             }
         }
+        s.close();
     }
 }
