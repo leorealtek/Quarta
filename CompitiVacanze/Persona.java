@@ -20,7 +20,7 @@ public class Persona {
     }
 
     public Persona(String ID, String nome, String cognome, Data dataDiNascita, String cittaDiNascita, String IDGenitore) {
-        Persona(ID, nome, cognome, dataDiNascita, null, cittaDiNascita, IDGenitore);
+        this(ID, nome, cognome, dataDiNascita, null, cittaDiNascita, IDGenitore);
     }
 
     public String getID() {

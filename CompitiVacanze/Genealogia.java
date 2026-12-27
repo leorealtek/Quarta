@@ -17,7 +17,13 @@ public class Genealogia {
     }
 
     public void leggiFile() {
-        Scanner s = new Scanner(new File(path));
+        Scanner s;
+        try {
+            s = new Scanner(new File(path));
+        }
+        catch (Exception e) {
+            System.out.println("Il file non esiste")
+        }
 
         while(s.hasNextLine()) {
             String line = s.nextLine();
@@ -67,15 +73,24 @@ public class Genealogia {
             }
 
             if (dataDiMorteTemp.equals("")) {
-                dataDiMorteTemp == null;
-            }
-            if (IDGenitoreTemp.equals("-1")) {
-                capostipiti.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp), 
-                new Data(dataDiMorteTemp), cittaDiNascitaTemp, IDGenitoreTemp));
+                if (IDGenitoreTemp.equals("-1")) {
+                    capostipiti.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp), 
+                    cittaDiNascitaTemp, IDGenitoreTemp));
+                }
+                else {
+                    persone.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp), 
+                    cittaDiNascitaTemp, IDGenitoreTemp));
+                }
             }
             else {
-                persone.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp), 
-                new Data(dataDiMorteTemp), cittaDiNascitaTemp, IDGenitoreTemp));
+                if (IDGenitoreTemp.equals("-1")) {
+                    capostipiti.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp), 
+                    new Data(dataDiMorteTemp), cittaDiNascitaTemp, IDGenitoreTemp));
+                }
+                else {
+                    persone.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp), 
+                    new Data(dataDiMorteTemp), cittaDiNascitaTemp, IDGenitoreTemp));
+                }
             }
         }
     }

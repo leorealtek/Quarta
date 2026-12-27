@@ -16,12 +16,8 @@ public class Data {
     }
 
     public Data(String data) {
-        if (data.trim().isEmpty()) {
+        if (data == null || data.trim().isEmpty()) {
             throw new IllegalArgumentException("La data non può essere vuota");
-        }
-
-        if (data == null) {
-            break;
         }
 
         String[] parti = data.trim().split("/");
