@@ -1,0 +1,78 @@
+package CompitiVacanze;
+
+import Lists.List;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+public class Genealogia {
+    private String path;
+    private List<Persona> capostipiti;
+    private List<Persona> persone;
+
+    public Genealogia(String path) {
+        this.path = path;
+        this.capostipiti = new List<>();
+        this.persone = new List<>();
+    }
+
+    public void leggiFile() {
+        Scanner s = new Scanner(new File(path));
+
+        while(s.hasNextLine()) {
+            String line = s.nextLine();
+
+            String IDtemp = "";
+            String nomeTemp = "";
+            String cognomeTemp = "";
+            String dataDiNascitaTemp = "";
+            String dataDiMorteTemp = "";
+            String cittaDiNascitaTemp = "";
+            String IDGenitoreTemp = "";
+
+            int trovate = 0;
+
+            for(int i = 0; i < line.length(); i++) {
+                char c = line.charAt(i);
+                if (c == ',') {
+                    trovate++;
+                    continue;
+                }
+
+                switch (trovate) {
+                    case 0:
+                        IDtemp += c;
+                        break;
+                    case 1:
+                        nomeTemp += c;
+                        break;
+                    case 2:
+                        cognomeTemp += c;
+                        break;
+                    case 3:
+                        dataDiNascitaTemp += c;
+                        break;
+                    case 4:
+                        dataDiMorteTemp += c;
+                        break;
+                    case 5:
+                        cittaDiNascitaTemp += c;
+                        break;
+                    case 6:
+                        IDGenitoreTemp += cc;
+                        break;
+                    case default:
+                        break;
+                }
+            }
+            if (IDGenitoreTemp.equals("-1")) {
+                capostipiti.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp), 
+                new Data(dataDiMorteTemp), cittaDiNascitaTemp, IDGenitoreTemp));
+            }
+            else {
+                persone.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp), 
+                new Data(dataDiMorteTemp), cittaDiNascitaTemp, IDGenitoreTemp));
+            }
+        }
+    }
+}
