@@ -59,11 +59,15 @@ public class Genealogia {
                         cittaDiNascitaTemp += c;
                         break;
                     case 6:
-                        IDGenitoreTemp += cc;
+                        IDGenitoreTemp += c;
                         break;
-                    case default:
+                    default:
                         break;
                 }
+            }
+
+            if (dataDiMorteTemp.equals("")) {
+                dataDiMorteTemp == null;
             }
             if (IDGenitoreTemp.equals("-1")) {
                 capostipiti.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp), 

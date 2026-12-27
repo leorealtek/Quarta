@@ -19,6 +19,10 @@ public class Persona {
         this.IDGenitore = IDGenitore;
     }
 
+    public Persona(String ID, String nome, String cognome, Data dataDiNascita, String cittaDiNascita, String IDGenitore) {
+        Persona(ID, nome, cognome, dataDiNascita, null, cittaDiNascita, IDGenitore);
+    }
+
     public String getID() {
         return ID;
     }
@@ -30,5 +34,6 @@ public class Persona {
     @Override
     public String toString() {
         return nome + " " + cognome + ", " + " Data di nascita: " + dataDiNascita + ". Di " + cittaDiNascita + ". " +
-                (dataDiMorte == null) ? "Vivente" : ("Data di morte: " + dataDiMorte);
+                ((dataDiMorte == null) ? "Vivente" : ("Data di morte: " + dataDiMorte));
     }
+}
