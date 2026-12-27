@@ -14,16 +14,15 @@ public class Genealogia {
         this.path = path;
         this.capostipiti = new List<>();
         this.persone = new List<>();
+        try {
+            leggiFile();
+        } catch (FileNotFoundException e) {
+            System.out.println("Il file a " + path + " non esiste.")
+        }
     }
 
-    public void leggiFile() {
-        Scanner s;
-        try {
-            s = new Scanner(new File(path));
-        }
-        catch (Exception e) {
-            System.out.println("Il file non esiste")
-        }
+    private void leggiFile() throws FileNotFoundException {
+        Scanner s = new Scanner(new File(path));
 
         while(s.hasNextLine()) {
             String line = s.nextLine();
