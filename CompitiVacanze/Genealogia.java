@@ -117,10 +117,15 @@ public class Genealogia {
                 count = 0;
                 p = persone.get(count);
             }
-            alberiGenealogici.forEach(a -> a.forEach(persona -> if (p.isParent(persona) {
-                a.inserisciBFS(p, persona);
-                persone.remove(count);
-            })))
+            for (Albero<Persona> a : alberiGenealogici) {
+                for (Persona persona : a) {
+                    if (p.isParent(persona)) {
+                        a.inserisciBFS(p, persona);
+                        persone.remove(count);
+                        break;
+                    }
+                }
+            }
         }
     }
 }
