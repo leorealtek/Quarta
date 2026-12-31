@@ -23,6 +23,7 @@ public class Genealogia {
 
     private void leggiFile() throws FileNotFoundException {
         Scanner s = new Scanner(new File(path));
+        List<Integer> IDcapostipiti = new List<>();
 
         while(s.hasNextLine()) {
             String line = s.nextLine();
@@ -70,6 +71,8 @@ public class Genealogia {
                         break;
                 }
             }
+
+            if (!IDcapostipiti.contains(IDGenitoreTemp)) throw new IllegalArgumentException("Il genitore non esiste");
 
             if (dataDiMorteTemp.equals("")) {
                 if (IDGenitoreTemp.equals("-1")) {
