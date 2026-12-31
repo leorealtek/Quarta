@@ -141,7 +141,7 @@ public class List<T> implements Iterable<T> {
 
     public boolean contains(T element) {
         for (T e : this) {
-            if (e == element) return true;
+            if (e.equals(element)) return true;
         }
         return false;
     }

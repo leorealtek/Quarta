@@ -23,7 +23,7 @@ public class Genealogia {
 
     private void leggiFile() throws FileNotFoundException {
         Scanner s = new Scanner(new File(path));
-        List<String> IDcapostipiti = new List<>();
+        List<String> ID = new List<>();
 
         while(s.hasNextLine()) {
             String line = s.nextLine();
@@ -72,13 +72,12 @@ public class Genealogia {
                 }
             }
 
-            if (IDGenitoreTemp != "-1" && !IDcapostipiti.contains(IDGenitoreTemp)) throw new IllegalArgumentException("Il genitore non esiste");
+            if (IDGenitoreTemp.equals("-1") && !ID.contains(IDGenitoreTemp)) throw new IllegalArgumentException("Il genitore non esiste");
 
             if (dataDiMorteTemp.equals("")) {
                 if (IDGenitoreTemp.equals("-1")) {
                     capostipiti.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp), 
                     cittaDiNascitaTemp, IDGenitoreTemp));
-                    IDcapostipiti.add(IDtemp);
                 }
                 else {
                     persone.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp), 
@@ -89,13 +88,13 @@ public class Genealogia {
                 if (IDGenitoreTemp.equals("-1")) {
                     capostipiti.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp), 
                     new Data(dataDiMorteTemp), cittaDiNascitaTemp, IDGenitoreTemp));
-                    IDcapostipiti.add(IDtemp);
                 }
                 else {
                     persone.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp), 
                     new Data(dataDiMorteTemp), cittaDiNascitaTemp, IDGenitoreTemp));
                 }
             }
+            ID.add(IDtemp);
         }
         s.close();
     }
