@@ -128,4 +128,8 @@ public class Genealogia {
             if (!inserita) count++;
         }
     }
+
+    public List<Albero<Persone>> getAlberiGenealogici() {
+        return alberiGenealogici;
+    }
 }
