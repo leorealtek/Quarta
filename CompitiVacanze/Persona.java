@@ -47,7 +47,7 @@ public class Persona {
     }
 
     public boolean isParent(Persona p) {
-        return this.getIDGenitore.equals(p.getID());
+        return this.getIDGenitore().equals(p.getID());
     }
     
 }
