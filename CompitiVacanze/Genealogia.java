@@ -108,5 +108,19 @@ public class Genealogia {
             alberiGenealogici.get(i).inserisciBFS(capostipiti.get(i), null);
         }
 
+        int count = 0;
+        while(!persone.isEmpty()) {
+            Persona p;
+            try {
+                p = persone.get(count++);
+            } catch (Exception e) {
+                count = 0;
+                p = persone.get(count);
+            }
+            alberiGenealogici.forEach(a -> a.forEach(persona -> if (p.isParent(persona) {
+                a.inserisciBFS(p, persona);
+                persone.remove(count);
+            })))
+        }
     }
 }

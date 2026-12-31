@@ -41,8 +41,13 @@ public class Persona {
     public boolean equals(Object other) {
         if (other == null) return false;
         if (other instanceof Persona p) {
-            if (this.getID().equals(other.getID())) return true;
+            if (this.getID().equals(p.getID())) return true;
         }
         return false;
     }
+
+    public boolean isParent(Persona p) {
+        return this.getIDGenitore.equals(p.getID());
+    }
+    
 }
