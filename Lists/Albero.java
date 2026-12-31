@@ -1,8 +1,8 @@
 package Lists;
 
-import java.util.function.Consumer;
+import java.util.Iterator;
 
-public class Albero<T> {
+public class Albero<T> implements Iterable<T> {
     private class NodoAlbero {
         private final T dato;
         private List<NodoAlbero> figli;
@@ -133,5 +133,10 @@ public class Albero<T> {
             return true;
         }
         return false;
+    }
+
+    @Override
+    public Iterator<T> iterator() {
+        return estraiBFS().iterator();
     }
 }
