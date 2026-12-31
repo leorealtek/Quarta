@@ -140,8 +140,9 @@ public class List<T> implements Iterable<T> {
     }
 
     public boolean contains(T element) {
+        if (element == null) return false;
         for (T e : this) {
-            if (e.equals(element)) return true;
+            if (element.equals(e)) return true;
         }
         return false;
     }

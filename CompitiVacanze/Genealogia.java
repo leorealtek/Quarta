@@ -18,10 +18,12 @@ public class Genealogia {
             leggiFile();
         } catch (FileNotFoundException e) {
             System.out.println("Il file a " + path + " non esiste.");
+        } catch (IllegalArgumentException ex) {
+            ex.printStackTrace();
         }
     }
 
-    private void leggiFile() throws FileNotFoundException {
+    private void leggiFile() throws RuntimeException {
         Scanner s = new Scanner(new File(path));
         List<String> ID = new List<>();
 
