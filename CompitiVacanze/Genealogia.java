@@ -23,7 +23,7 @@ public class Genealogia {
         }
     }
 
-    private void leggiFile() throws RuntimeException {
+    private void leggiFile() throws FileNotFoundException {
         Scanner s = new Scanner(new File(path));
         List<String> ID = new List<>();
 
@@ -74,7 +74,7 @@ public class Genealogia {
                 }
             }
 
-            if (IDGenitoreTemp.equals("-1") && !ID.contains(IDGenitoreTemp)) throw new IllegalArgumentException("Il genitore non esiste");
+            if (!IDGenitoreTemp.equals("-1") && !ID.contains(IDGenitoreTemp)) throw new IllegalArgumentException("Il genitore non esiste");
 
             if (dataDiMorteTemp.equals("")) {
                 if (IDGenitoreTemp.equals("-1")) {
