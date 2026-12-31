@@ -1,6 +1,7 @@
 package CompitiVacanze;
 
 import Lists.List;
+import Lists.Albero;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;

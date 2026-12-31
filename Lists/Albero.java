@@ -124,9 +124,7 @@ public class Albero<T> {
     public boolean inserisciBFS(T nuovo, T padre){
         if (nuovo == null) throw new IllegalArgumentException();
         if (padre == null) {
-            NodoAlbero salvaRadice = this.radice;
             this.radice = new NodoAlbero(nuovo);
-            this.radice.aggiungiFiglio(salvaRadice);
             return true;
         }
         NodoAlbero nPadre = this.ricercaBFS(padre);
