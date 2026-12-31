@@ -40,7 +40,8 @@ public class Persona {
     @Override
     public boolean equals(Object other) {
         if (other == null) return false;
-        if (other instanceof Persona p) {
+        if (other instanceof Persona) {
+            Persona p = (Persona) other;
             if (this.getID().equals(p.getID())) return true;
         }
         return false;
@@ -48,6 +49,10 @@ public class Persona {
 
     public boolean isParent(Persona p) {
         return this.getIDGenitore().equals(p.getID());
+    }
+
+    public String getNomeCompleto() {
+        return nome + " " + cognome;
     }
     
 }

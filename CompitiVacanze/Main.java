@@ -33,7 +33,7 @@ public class Main {
             Persona capostipite = a.estraiBFS().get(0);
 
             if (capostipite.getID().equals(scelta)) {
-                System.out.println("\nAlbero genealogico di " + capostipite + ":");
+                System.out.println("\nAlbero genealogico di " + capostipite.getNomeCompleto()+ ":");
                 a.estraiBFS().printLine();
                 trovato = true;
                 break;
