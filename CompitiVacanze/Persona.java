@@ -36,4 +36,13 @@ public class Persona {
         return nome + " " + cognome + ", " + " Data di nascita: " + dataDiNascita + ". Di " + cittaDiNascita + ". " +
                 ((dataDiMorte == null) ? "Vivente" : ("Data di morte: " + dataDiMorte));
     }
+
+    @Override
+    public boolean equals(Object other) {
+        if (other == null) return false;
+        if (other instanceof Persona p) {
+            if (this.getID().equals(other.getID())) return true;
+        }
+        return false;
+    }
 }
