@@ -18,8 +18,6 @@ public class Genealogia {
             leggiFile();
         } catch (FileNotFoundException e) {
             System.out.println("Il file a " + path + " non esiste.");
-        } catch (IllegalArgumentException ex) {
-            ex.printStackTrace();
         }
     }
 
