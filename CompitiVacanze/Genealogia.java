@@ -111,7 +111,7 @@ public class Genealogia {
 
         int count = 0;
         while(count < persone.length()) {
-            Persona p = persone.get(count++);
+            Persona p = persone.get(count);
             boolean inserita = false;
 
             for (Albero<Persona> a : alberiGenealogici) {
