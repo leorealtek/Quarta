@@ -22,6 +22,7 @@ public class Genealogia {
         } catch (FileNotFoundException e) {
             System.out.println("Il file a " + path + " non esiste.");
         }
+        riempiAlberi();
     }
 
     private void leggiFile() throws FileNotFoundException {
@@ -109,23 +110,22 @@ public class Genealogia {
         }
 
         int count = 0;
-        while(!persone.isEmpty()) {
-            Persona p;
-            try {
-                p = persone.get(count++);
-            } catch (Exception e) {
-                count = 0;
-                p = persone.get(count);
-            }
+        while(count < persone.length()) {
+            Persona p = persone.get(count++);
+            boolean inserita = false;
+
             for (Albero<Persona> a : alberiGenealogici) {
                 for (Persona persona : a) {
                     if (p.isParent(persona)) {
                         a.inserisciBFS(p, persona);
                         persone.remove(count);
+                        inserita = true;
                         break;
                     }
                 }
+                if (inserita) break;
             }
+            if (!inserita) count++;
         }
     }
 }
