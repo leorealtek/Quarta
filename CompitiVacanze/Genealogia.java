@@ -9,11 +9,13 @@ public class Genealogia {
     private String path;
     private List<Persona> capostipiti;
     private List<Persona> persone;
+    private List<Albero<Persona>> alberiGenealogici;
 
     public Genealogia(String path) {
         this.path = path;
         this.capostipiti = new List<>();
         this.persone = new List<>();
+        this.alberiGenealogici = new List<>();
         try {
             leggiFile();
         } catch (FileNotFoundException e) {
@@ -97,5 +99,24 @@ public class Genealogia {
             ID.add(IDtemp);
         }
         s.close();
+    }
+
+    private void riempiAlberi() {
+        for(int i = 0; i < capostipiti.length(); i++) {
+            alberiGenealogici.add(new Albero<>());
+        }
+
+        Albero<Persona> albero0 = alberiGenealogici.get(0);
+        Albero<Persona> albero1 = alberiGenealogici.get(1);
+        Albero<Persona> albero2 = alberiGenealogici.get(2);
+        Albero<Persona> albero3 = alberiGenealogici.get(3);
+        Albero<Persona> albero4 = alberiGenealogici.get(4);
+
+        albero0.inserisciBFS(capostipiti.get(0), null);
+        albero1.inserisciBFS(capostipiti.get(1), null);
+        albero2.inserisciBFS(capostipiti.get(2), null);
+        albero3.inserisciBFS(capostipiti.get(3), null);
+        albero4.inserisciBFS(capostipiti.get(4), null);
+
     }
 }
