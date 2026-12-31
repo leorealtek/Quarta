@@ -80,21 +80,21 @@ public class Genealogia {
 
             if (dataDiMorteTemp.equals("")) {
                 if (IDGenitoreTemp.equals("-1")) {
-                    capostipiti.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp), 
+                    capostipiti.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp),
                     cittaDiNascitaTemp, IDGenitoreTemp));
                 }
                 else {
-                    persone.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp), 
+                    persone.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp),
                     cittaDiNascitaTemp, IDGenitoreTemp));
                 }
             }
             else {
                 if (IDGenitoreTemp.equals("-1")) {
-                    capostipiti.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp), 
+                    capostipiti.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp),
                     new Data(dataDiMorteTemp), cittaDiNascitaTemp, IDGenitoreTemp));
                 }
                 else {
-                    persone.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp), 
+                    persone.add(new Persona(IDtemp, nomeTemp, cognomeTemp, new Data(dataDiNascitaTemp),
                     new Data(dataDiMorteTemp), cittaDiNascitaTemp, IDGenitoreTemp));
                 }
             }
@@ -129,7 +129,7 @@ public class Genealogia {
         }
     }
 
-    public List<Albero<Persone>> getAlberiGenealogici() {
+    public List<Albero<Persona>> getAlberiGenealogici() {
         return alberiGenealogici;
     }
 }
